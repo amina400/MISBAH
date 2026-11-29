@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,6 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Amiri&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="app">
@@ -34,6 +36,8 @@
         <img src="ramadan-lamp.png" class="lantern-img" alt="Ramadan Lantern">
     </div>
     <button class="profile-btn" aria-label="Profile">M</button>
+
+    
 </header>
 
 <!-- Greeting -->
@@ -466,8 +470,144 @@
         </button>
     </nav>
 
+<!-- =====================================
+     MISBAH | DUA PAGE
+===================================== -->
+
+<section id="duaPage" class="dua-page" style="display:none;">
+
+    <div class="dua-header">
+        <button class="dua-back-btn" onclick="closeDuaPage()">←</button>
+
+        <div>
+            <h2>Dua Collection</h2>
+            <p>দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া</p>
+        </div>
+    </div>
+
+    <div class="dua-intro">
+        <span>🤲</span>
+        <h3>দোয়ার ভাণ্ডার</h3>
+        <p>আল্লাহর কাছে চাইতে থাকো, তিনি সর্বশ্রোতা ও দয়ালু।</p>
+    </div>
+
+    <div class="dua-search-box">
+        <input
+            type="text"
+            id="duaSearch"
+            placeholder="দোয়া খুঁজুন..."
+            oninput="renderDuas()"
+        >
+    </div>
+
+    <div class="dua-categories" id="duaCategories">
+
+        <button class="dua-category active" onclick="filterDuas('সব', this)">সব দোয়া</button>
+        <button class="dua-category" onclick="filterDuas('সকাল ও সন্ধ্যা', this)">সকাল ও সন্ধ্যা</button>
+        <button class="dua-category" onclick="filterDuas('ঘুম', this)">ঘুম</button>
+        <button class="dua-category" onclick="filterDuas('খাবার', this)">খাবার</button>
+        <button class="dua-category" onclick="filterDuas('ঘর', this)">ঘর</button>
+        <button class="dua-category" onclick="filterDuas('মসজিদ', this)">মসজিদ</button>
+        <button class="dua-category" onclick="filterDuas('সফর', this)">সফর</button>
+        <button class="dua-category" onclick="filterDuas('ক্ষমা', this)">ক্ষমা</button>
+
+    </div>
+
+    <div id="duaList" class="dua-list"></div>
+
+</section>
+
+<!-- =====================================
+     MISBAH | QURAN PAGE
+===================================== -->
+
+<section id="quranPage" class="quran-page" style="display:none;">
+
+    <div class="quran-header">
+        <button class="quran-back-btn" onclick="closeQuranPage()">←</button>
+
+        <div>
+            <h2>Al-Quran</h2>
+            <p>কুরআনের আলোয় আলোকিত হোক জীবন</p>
+        </div>
+    </div>
+
+    <div class="quran-welcome">
+        <span>﷽</span>
+        <h3>আল-কুরআন</h3>
+        <p>পড়ো তোমার রবের নামে, যিনি সৃষ্টি করেছেন।</p>
+    </div>
+
+    <div class="quran-continue">
+        <span>📖</span>
+        <div>
+            <h3>Continue Reading</h3>
+            <p>তোমার কুরআন পাঠ চালিয়ে যাও</p>
+        </div>
+    </div>
+
+    <div class="quran-section-title">
+        <h3>Explore Quran</h3>
+        <p>পবিত্র কুরআন পড়া শুরু করো</p>
+    </div>
+
+    <div class="quran-menu">
+
+        <button class="quran-menu-card" onclick="openSurahList()">
+    <span>📖</span>
+    <strong>Surah</strong>
+    <small>১১৪টি সূরা</small>
+</button>
+
+        <button class="quran-menu-card" onclick="alert('Juz list coming soon!')">
+            <span>📚</span>
+            <strong>Juz</strong>
+            <small>৩০ পারা</small>
+        </button>
+
+        <button class="quran-menu-card" onclick="alert('Bookmarks coming soon!')">
+            <span>⭐</span>
+            <strong>Bookmarks</strong>
+            <small>সংরক্ষিত আয়াত</small>
+        </button>
+
+        <button class="quran-menu-card" onclick="alert('Quran Goals coming soon!')">
+            <span>🎯</span>
+            <strong>Daily Goal</strong>
+            <small>দৈনিক পাঠের লক্ষ্য</small>
+        </button>
+
+    </div>
+<!-- QURAN SURAH LIST -->
+
+<div id="surahListSection" class="surah-list-section" style="display:none;">
+
+    <div class="surah-list-heading">
+        <button onclick="closeSurahList()">←</button>
+        <div>
+            <h3>সূরার তালিকা</h3>
+            <p>পবিত্র কুরআনের ১১৪টি সূরা</p>
+        </div>
+    </div>
+
+    <input
+        type="text"
+        id="surahSearch"
+        class="surah-search"
+        placeholder="সূরার নাম লিখে খুঁজুন..."
+        oninput="filterSurahs()"
+    >
+
+    <div id="surahList" class="surah-list">
+        <p>সূরার তালিকা লোড হচ্ছে...</p>
+    </div>
+
+</div>
+</section>
+
 </div>
 
 <script src="script.js"></script>
 </body>
 </html>
+
